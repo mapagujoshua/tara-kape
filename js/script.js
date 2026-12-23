@@ -20,8 +20,56 @@ const drinkImage = document.getElementById("product-image");
 const drinkName = document.getElementById("drink-name");
 const drinkDescription = document.getElementById("drink-description");
 const drinkCount = document.getElementById("drink-count");
+const drinkStatus = document.getElementById("drink-status");
 const marqueeText = document.querySelectorAll(".marquee-text");
 let currentDrink = 0;
+
+const heroVideo = document.getElementById("hero-video");
+const heroVideoToggle = document.getElementById("hero-video-toggle");
+
+if (heroVideo && heroVideoToggle) {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateVideoToggle = () => {
+        const isPaused = heroVideo.paused;
+        heroVideoToggle.setAttribute(
+            "aria-label",
+            isPaused ? "Play background video" : "Pause background video"
+        );
+        heroVideoToggle.dataset.state = isPaused ? "paused" : "playing";
+    };
+
+    heroVideo.addEventListener("play", updateVideoToggle);
+    heroVideo.addEventListener("pause", updateVideoToggle);
+    heroVideoToggle.addEventListener("click", async () => {
+        if (heroVideo.paused) {
+            try {
+                await heroVideo.play();
+            } catch (error) {
+                console.error("The hero video could not be started.", error);
+            }
+        } else {
+            heroVideo.pause();
+        }
+        updateVideoToggle();
+    });
+
+    const pauseForReducedMotion = (event) => {
+        if (event.matches) heroVideo.pause();
+    };
+    if (typeof motionPreference.addEventListener === "function") {
+        motionPreference.addEventListener("change", pauseForReducedMotion);
+    } else {
+        motionPreference.addListener(pauseForReducedMotion);
+    }
+
+    updateVideoToggle();
+    if (!motionPreference.matches) {
+        heroVideo.play().catch((error) => {
+            console.error("The hero video could not be started.", error);
+            updateVideoToggle();
+        });
+    }
+}
 
 function addButtonRipple(button, clientX, clientY) {
     if (button.matches(":disabled")) return;
@@ -69,7 +117,7 @@ document.addEventListener("click", (event) => {
     }
 });
 
-function showDrink(index) {
+function showDrink(index, announce = false) {
     if (!drinkImage) return;
 
     currentDrink = (index + drinks.length) % drinks.length;
@@ -82,6 +130,9 @@ function showDrink(index) {
     if (drinkCount) {
         drinkCount.textContent = `${String(currentDrink + 1).padStart(2, "0")} / ${String(drinks.length).padStart(2, "0")}`;
     }
+    if (announce && drinkStatus) {
+        drinkStatus.textContent = `${drink.name}, ${currentDrink + 1} of ${drinks.length}`;
+    }
     marqueeText.forEach((span) => {
         span.textContent = `${drink.name.toUpperCase()} · ${drink.name.toUpperCase()} · ${drink.name.toUpperCase()} · `;
     });
@@ -92,15 +143,17 @@ const nextDrink = document.getElementById("btn-pan-rt");
 
 if (drinkImage) {
     showDrink(0);
-    previousDrink?.addEventListener("click", () => showDrink(currentDrink - 1));
-    nextDrink?.addEventListener("click", () => showDrink(currentDrink + 1));
+    previousDrink?.addEventListener("click", () => showDrink(currentDrink - 1, true));
+    nextDrink?.addEventListener("click", () => showDrink(currentDrink + 1, true));
 }
 
 document.querySelectorAll("#current-year").forEach((year) => {
     year.textContent = String(new Date().getFullYear());
 });
 
-function prepareEmail(form, statusElement, subject, fields) {
+const contactEmail = "joshuaeldrick@gmail.com";
+
+function prepareEmail(form, statusElement, subject, fields, recipient) {
     if (!form) return;
 
     form.addEventListener("submit", (event) => {
@@ -112,10 +165,10 @@ function prepareEmail(form, statusElement, subject, fields) {
         const message = fields
             .map(([label, key]) => `${label}: ${formData.get(key)}`)
             .join("\n");
-        const mailto = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+        const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 
         if (statusElement) {
-            statusElement.textContent = "Your email app should open with the inquiry ready. Add the Tara Kape email address before sending.";
+            statusElement.textContent = `Your email app should open with the inquiry addressed to ${recipient}.`;
         }
         window.location.href = mailto;
     });
@@ -125,12 +178,14 @@ prepareEmail(
     document.getElementById("contact-form"),
     document.getElementById("contact-status"),
     "Tara Kape inquiry",
-    [["Name", "name"], ["Email", "email"], ["Message", "message"]]
+    [["Name", "name"], ["Email", "email"], ["Message", "message"]],
+    contactEmail
 );
 
 prepareEmail(
     document.getElementById("franchise-form"),
     document.getElementById("franchise-status"),
     "Tara Kape franchise inquiry",
-    [["Name", "name"], ["Email", "email"], ["Preferred area", "location"], ["Message", "message"]]
+    [["Name", "name"], ["Email", "email"], ["Preferred area", "location"], ["Message", "message"]],
+    contactEmail
 );

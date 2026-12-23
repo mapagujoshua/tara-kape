@@ -32,10 +32,24 @@
 
     <main>
         <section class="hero" id="home">
-            <video autoplay loop muted playsinline class="hero-video" aria-hidden="true">
+            <video id="hero-video" loop muted playsinline class="hero-video" aria-hidden="true">
                 <source src="assets/hero-section.mp4" type="video/mp4">
             </video>
             <div class="hero-overlay"></div>
+            <button
+                class="hero-video-toggle"
+                id="hero-video-toggle"
+                type="button"
+                aria-label="Play background video"
+                data-state="paused"
+            >
+                <svg class="hero-video-icon hero-video-icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M7 4.5v15l12-7.5z" fill="currentColor"></path>
+                </svg>
+                <svg class="hero-video-icon hero-video-icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor"></path>
+                </svg>
+            </button>
             <div class="hero-content">
                 <p class="eyebrow eyebrow-light">A little comfort in every cup</p>
                 <h1 class="hero-heading">Kape? Kwento? Tara<span class="hero-heading-active">.</span></h1>
@@ -139,7 +153,7 @@
                 <label for="contact-message">What would you like to tell us?</label>
                 <textarea id="contact-message" name="message" rows="4" required></textarea>
                 <button class="button button-dark" type="submit">Prepare email <span aria-hidden="true">→</span></button>
-                <p class="form-note">This opens your email app with your message ready to send. You can add the Tara Kape email address before sending.</p>
+                <p class="form-note">This opens your email app with your message addressed to <a href="mailto:joshuaeldrick@gmail.com">joshuaeldrick@gmail.com</a>. Review it and send it from your email app.</p>
                 <p class="form-status" id="contact-status" aria-live="polite"></p>
             </form>
         </section>
