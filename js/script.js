@@ -1,17 +1,17 @@
 const drinks = [
     {
         name: "Taho Latte",
-        image: "assets/taho-latte.png",
+        image: "../assets/taho-latte.png",
         description: "A signature sip inspired by a familiar Filipino merienda favorite."
     },
     {
         name: "Matcha Latte",
-        image: "assets/matcha-latte.png",
+        image: "../assets/matcha-latte.png",
         description: "Earthy matcha and creamy milk come together for a mellow break."
     },
     {
         name: "Spanish Latte",
-        image: "assets/spanish-latte.png",
+        image: "../assets/spanish-latte.png",
         description: "A rich espresso favorite balanced with sweet, creamy milk."
     }
 ];
