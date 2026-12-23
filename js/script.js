@@ -23,6 +23,52 @@ const drinkCount = document.getElementById("drink-count");
 const marqueeText = document.querySelectorAll(".marquee-text");
 let currentDrink = 0;
 
+function addButtonRipple(button, clientX, clientY) {
+    if (button.matches(":disabled")) return;
+
+    const bounds = button.getBoundingClientRect();
+    const x = clientX - bounds.left;
+    const y = clientY - bounds.top;
+    const radius = Math.hypot(
+        Math.max(x, bounds.width - x),
+        Math.max(y, bounds.height - y)
+    );
+    let layer = button.querySelector(".button-ripple-layer");
+
+    if (!layer) {
+        layer = document.createElement("span");
+        layer.className = "button-ripple-layer";
+        layer.setAttribute("aria-hidden", "true");
+        button.append(layer);
+    }
+
+    const ripple = document.createElement("span");
+    ripple.className = "button-ripple";
+    ripple.style.width = `${radius * 2}px`;
+    ripple.style.height = `${radius * 2}px`;
+    ripple.style.left = `${x - radius}px`;
+    ripple.style.top = `${y - radius}px`;
+    ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    layer.append(ripple);
+}
+
+document.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || !(event.target instanceof Element)) return;
+
+    const button = event.target.closest(".button, .carousel-button, .nav-cta");
+    if (button) addButtonRipple(button, event.clientX, event.clientY);
+});
+
+document.addEventListener("click", (event) => {
+    if (event.detail !== 0 || !(event.target instanceof Element)) return;
+
+    const button = event.target.closest(".button, .carousel-button, .nav-cta");
+    if (button) {
+        const bounds = button.getBoundingClientRect();
+        addButtonRipple(button, bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+    }
+});
+
 function showDrink(index) {
     if (!drinkImage) return;
 

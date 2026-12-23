@@ -6,7 +6,7 @@
     --accent-color: #c19a6b;
     --text-color: #292522;
     --muted-color: #75695e;
-    --interaction-duration: 500ms;
+    --interaction-duration: 400ms;
     --interaction-easing: cubic-bezier(.4, 0, .2, 1);
     --serif: "DM Serif Display", Georgia, serif;
     --sans: "Montserrat", Arial, sans-serif;
@@ -206,6 +206,38 @@ a {
     transition: transform var(--interaction-duration) var(--interaction-easing),
         background-color var(--interaction-duration) var(--interaction-easing),
         color var(--interaction-duration) var(--interaction-easing);
+}
+
+.button,
+.carousel-button,
+.nav-cta {
+    position: relative;
+    isolation: isolate;
+}
+
+.button-ripple-layer {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.button-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .16;
+    transform: scale(0);
+    animation: button-ripple 400ms var(--interaction-easing) forwards;
+}
+
+@keyframes button-ripple {
+    to {
+        opacity: 0;
+        transform: scale(1);
+    }
 }
 
 .button:hover {
@@ -724,6 +756,11 @@ a {
 
 .menu-feature-copy {
     max-width: 380px;
+    min-height: 220px;
+}
+
+.menu-feature-copy .body-copy {
+    min-height: 3.8em;
 }
 
 .carousel-controls {
@@ -754,10 +791,13 @@ a {
 }
 
 .carousel-count {
+    width: 44px;
+    flex: 0 0 44px;
     color: var(--muted-color);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: .1em;
+    text-align: center;
 }
 
 .menu-feature-art {
@@ -1274,6 +1314,14 @@ a {
 }
 
 @media (max-width: 360px) {
+    .menu-feature-copy {
+        min-height: 245px;
+    }
+
+    .menu-feature-copy .body-copy {
+        min-height: 5.7em;
+    }
+
     .site-header {
         padding-right: 10px;
         padding-left: 10px;
@@ -1311,5 +1359,41 @@ a {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
+    }
+
+    .site-nav a,
+    .footer-nav a {
+        transition-duration: var(--interaction-duration) !important;
+        transition-timing-function: var(--interaction-easing) !important;
+    }
+
+    .button,
+    .carousel-button {
+        transition-property: background-color, color !important;
+        transition-duration: var(--interaction-duration) !important;
+        transition-timing-function: var(--interaction-easing) !important;
+    }
+
+    .button:hover {
+        transform: none !important;
+    }
+
+    .featured-card {
+        transition-property: box-shadow !important;
+        transition-duration: var(--interaction-duration) !important;
+        transition-timing-function: var(--interaction-easing) !important;
+    }
+
+    .featured-card:hover {
+        transform: none !important;
+    }
+
+    .button-ripple {
+        animation-duration: 400ms !important;
+    }
+
+    .marquee-track {
+        animation-duration: 26s !important;
+        animation-iteration-count: infinite !important;
     }
 }
